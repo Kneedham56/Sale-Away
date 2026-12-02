@@ -18,6 +18,8 @@ type CallOpts = {
   prompt: string;
   images: InlineImage[];
   schema: object;
+  /** Puts "Photo 1:", "Photo 2:" ... before each image; without it models miscount long runs of photos */
+  numberImages?: boolean;
   timeoutMs?: number;
   /** Tried once if the main model stays overloaded (503), is out of quota, or is too slow */
   fallbackModel?: string;
@@ -84,7 +86,10 @@ async function callOnce(opts: CallOpts): Promise<GeminiResult> {
             role: "user",
             parts: [
               { text: opts.prompt },
-              ...opts.images.map((img) => ({ inline_data: { mime_type: img.mimeType, data: img.base64 } })),
+              ...opts.images.flatMap((img, i) => [
+                ...(opts.numberImages ? [{ text: `Photo ${i + 1}:` }] : []),
+                { inline_data: { mime_type: img.mimeType, data: img.base64 } },
+              ]),
             ],
           },
         ],

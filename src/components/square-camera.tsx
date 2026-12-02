@@ -163,7 +163,7 @@ export function SquareCamera({
       <div className="px-4 pt-3 pb-[max(env(safe-area-inset-bottom),16px)]">
         {shots.length > 0 && (
           <ul className="mb-3 flex gap-2 overflow-x-auto">
-            {shots.map((s) => (
+            {shots.slice(-12).map((s) => (
               <li key={s.key} className="shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local preview blob */}
                 <img src={s.url} alt="" className="h-12 w-12 rounded-md object-cover" />

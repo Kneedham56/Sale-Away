@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-4 px-5 py-10 text-[15px] leading-relaxed">
       <h1 className="text-2xl font-semibold tracking-tight">Privacy policy</h1>
-      <p className="text-sm text-muted">Sale Away With Me · last updated October 17, 2026</p>
+      <p className="text-sm text-muted">Sale Away With Me · last updated December 2, 2026</p>
       <p>
         Sale Away With Me is a private inventory tool used by a small number of invited resellers to track what they buy, list, sell
         and ship. It is not open to the public and does not sell or share anyone&apos;s data.
@@ -18,6 +18,10 @@ export default function PrivacyPage() {
         <li>
           When a seller connects eBay: their eBay order details (item, price, fees, shipping status) and, for orders still to ship, the
           buyer&apos;s name and shipping address.
+        </li>
+        <li>
+          Photos the seller takes in, or adds to, the app&apos;s photo inbox. All of them are shown to Google&apos;s Gemini service to tell
+          items for sale from other pictures. Photos that were used or removed are deleted from the inbox after 30 days.
         </li>
         <li>An encrypted eBay authorization token, so the app can read the seller&apos;s orders. The app never sees eBay passwords.</li>
       </ul>

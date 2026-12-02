@@ -6,54 +6,6 @@ export const BATCH_TITLE = "New item from photo batch";
 
 export const isBatchTitle = (t: string | null | undefined) => t === BATCH_TITLE;
 
-/** Group sizes from the photo index where each item starts ([0, 4, 7] over 10 photos -> [4, 3, 3]). */
-export function groupsFromStarts(count: number, starts: number[]): number[] {
-  const s = [...new Set([0, ...starts.filter((i) => Number.isInteger(i) && i > 0 && i < count)])].sort((a, b) => a - b);
-  if (!count) return [];
-  return s.map((start, k) => (s[k + 1] ?? count) - start);
-}
-
-/** Every N photos is one item (her "4 photos per item" habit). */
-export function everyN(count: number, n: number): number[] {
-  const size = Math.max(1, Math.floor(n) || 1);
-  const out: number[] = [];
-  for (let left = count; left > 0; left -= size) out.push(Math.min(size, left));
-  return out;
-}
-
-/** Start a new item at photo `index` (counted over the whole batch). */
-export function splitAt(sizes: number[], index: number): number[] {
-  const out: number[] = [];
-  let start = 0;
-  for (const size of sizes) {
-    const cut = index - start;
-    if (cut > 0 && cut < size) out.push(cut, size - cut);
-    else out.push(size);
-    start += size;
-  }
-  return out;
-}
-
-/** Fold item `g` into the one before it. */
-export function mergeUp(sizes: number[], g: number): number[] {
-  if (g <= 0 || g >= sizes.length) return sizes;
-  const out = [...sizes];
-  out[g - 1] += out[g];
-  out.splice(g, 1);
-  return out;
-}
-
-/** Split a flat list into the groups. */
-export function chunk<T>(list: T[], sizes: number[]): T[][] {
-  const out: T[][] = [];
-  let i = 0;
-  for (const size of sizes) {
-    out.push(list.slice(i, i + size));
-    i += size;
-  }
-  return out;
-}
-
 export type QueueLane = "quick" | "review";
 
 /**

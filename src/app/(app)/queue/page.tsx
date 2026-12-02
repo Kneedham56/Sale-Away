@@ -8,7 +8,8 @@ import { signPaths } from "@/lib/photos";
 import { BATCH_TITLE } from "@/lib/queue";
 import type { ListingSuggestion } from "@/lib/ai/types";
 import { PageHeader } from "@/components/page-header";
-import { PhotoBatch } from "./photo-batch";
+import { InboxImport } from "./inbox-import";
+import { inboxPhotos } from "./inbox-actions";
 import { QueueList, type QueueRow } from "./queue-list";
 
 export const metadata: Metadata = { title: "Listing queue" };
@@ -30,6 +31,8 @@ export default async function QueuePage() {
       ? { data: true }
       : await createAdminClient().from("ebay_connection").select("environment").eq("workspace_id", me.workspace.id).eq("environment", mode.env).maybeSingle();
   const canPost = mode.canPublish && !!conn;
+
+  const inbox = await inboxPhotos();
 
   // Waiting items: from a photo batch (no name yet), or with an AI listing she hasn't accepted
   const { data: items } = await supabase
@@ -68,13 +71,15 @@ export default async function QueuePage() {
   return (
     <>
       <PageHeader
-        title="Listing queue"
+        title="Batch of photos"
         back={{ href: "/unlisted", label: "Inventory" }}
-        subtitle="Add a batch of photos. Sale Away makes an item for each thing you photographed and writes its listing."
+        subtitle="Take or add photos. Sale Away makes an item for each thing you photographed and writes its listing."
       />
       <div className="space-y-6">
-        <PhotoBatch
+        <InboxImport
           workspaceId={me.workspace.id}
+          waiting={inbox.waiting}
+          removed={inbox.removed}
           geminiAvailable={!!process.env.GEMINI_API_KEY}
           sources={lookups.sources.slice(0, 30)}
           storageLocations={lookups.storageLocations}

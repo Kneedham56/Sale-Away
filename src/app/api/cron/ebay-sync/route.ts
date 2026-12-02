@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ebayModeFor } from "@/lib/ebay/mode";
+import { purgeInbox } from "@/lib/inbox/store";
 import { runEbaySync } from "@/lib/ebay/sync";
 
 export const maxDuration = 300;
@@ -11,6 +12,7 @@ export async function GET(request: NextRequest) {
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+  await purgeInbox(createAdminClient()).catch((e) => console.error("purgeInbox", e));
   // Every business with a connected eBay account (in the eBay mode that business currently uses)
   const { data: all } = await createAdminClient().from("ebay_connection").select("workspace_id, environment");
   const conns: { workspace_id: string; environment: "sandbox" | "production" }[] = [];

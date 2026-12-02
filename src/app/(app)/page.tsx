@@ -84,9 +84,12 @@ export default async function HomePage() {
 
       <div className="grid grid-cols-2 gap-3">
         <Link href="/add" className="btn-primary bg-coral text-lg">
-          + Add item
+          + One item
         </Link>
-        <Link href="/quick" className="btn-secondary text-lg">
+        <Link href="/queue" className="btn-primary text-lg">
+          Batch of photos
+        </Link>
+        <Link href="/quick" className="btn-secondary col-span-2 text-lg">
           Quick Check
         </Link>
       </div>

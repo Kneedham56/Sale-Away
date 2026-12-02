@@ -21,7 +21,11 @@ export default async function SettingsPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <PageHeader title="Settings" actions={<Link href="/settings/ebay" className="btn-small">eBay ›</Link>} />
+      <PageHeader title="Settings" actions={
+          <>
+            <Link href="/settings/ebay" className="btn-small">eBay ›</Link>
+          </>
+        } />
 
       <section className="card p-4">
         <h2 className="mb-3 font-semibold">Fees and rates</h2>
